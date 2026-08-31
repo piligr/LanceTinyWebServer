@@ -38,3 +38,12 @@ Linux下用C++实现的基于epoll的高性能Web服务器，经webbench压力�
     * 3，表示使用ET + ET
 ## 压力测试
  ./webbench -c 并发客户端数 -t 测试时间(s) 服务器URL
+ 
+ 压力测试结果（Webbench，500并发，30s，关闭日志） 
+
+| epoll模式	| 模型 | QPS (pages/min) | 吞吐量 | 成功率 |
+| :---: | :---: | :---: | :---: | :---: |
+| ET+LT | Proactor | 153万 | 2.86 MB/s | 100% |
+| ET+ET | Proactor | 152万 | 2.83 MB/s | 100% |
+| LT+LT | Proactor | 151万 | 2.82 MB/s | 100% |
+| ET+ET | Reactor | 59万 | 1.10 MB/s | 100% |
